@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+
+    <!-- Intro Sequence -->
+    <div id="intro-sequence">
+        <div class="year old-year">2025</div>
+        <div class="year new-year">2026</div>
+    </div>
+
+    <!-- Instruction Text -->
+    <div class="instruction hidden"> <!-- Initially hidden, shown after intro -->
+        <p>You have received a new message From Abhisek Labala</p>
+        <p class="sub-text">(Tap to Open)</p>
+    </div>
+
+    <div class="scene">
+        <div class="envelope-wrapper" id="envelope">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="wax-seal"></div>
+                <div class="letter">
+                    <div class="letter-content">
+                        <h1>Happy New Year</h1>
+                        <h2>2026</h2>
+                        <div class="divider"></div>
+                        <p class="greeting">To my wonderful friends & family,</p>
+                        <p class="body-text">
+                            As the calendar turns, I wanted to take a moment to wish you all the joy, love, and success
+                            in the world.
+                            <br><br>
+                            May the coming year bring you closer to your dreams and filled with beautiful moments.
+                        </p>
+                        <p class="closing">Cheers,<br>Abhisek Labala</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay for reading mode (Zoomed version logic) -->
+    <div id="reading-overlay" class="hidden"></div>
+
+    <!-- Background Particles -->
+    <canvas id="bg-canvas"></canvas>
+
+    <script src="scripts/main.js"></script>
+</body>
+
+</html>

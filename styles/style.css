@@ -1,0 +1,500 @@
+:root {
+    --env-color: #d14d4d;
+    /* Red Envelope */
+    --env-dark: #b83b3b;
+    --flap-color: #e05e5e;
+    --bg-color: #090A0F;
+    /* Deep Dark Blue */
+    --gold: #D4AF37;
+    --paper: #fdfbf7;
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+    /* Night Sky Gradient */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: var(--font-body);
+}
+
+#bg-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Intro Sequence */
+#intro-sequence {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+    /* Match body */
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    transition: opacity 1s ease;
+}
+
+/* Instruction Text */
+.instruction {
+    position: absolute;
+    top: 15%;
+    text-align: center;
+    color: var(--gold);
+    z-index: 10;
+    width: 100%;
+    pointer-events: none;
+    transition: opacity 0.5s;
+    animation: pulse-gold 2s ease-in-out infinite;
+    /* Pulsing text */
+}
+
+.instruction p {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.instruction .sub-text {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    opacity: 0.7;
+}
+
+/* 3D Scene */
+.scene {
+    perspective: 1000px;
+    z-index: 20;
+}
+
+/* Envelope Structure */
+.envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.envelope-wrapper:hover {
+    transform: translateY(-5px);
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* The Pocket (Front) */
+.pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 150px 100px 150px;
+    /* Triangle shape */
+    border-color: transparent transparent var(--env-color) transparent;
+    z-index: 3;
+    filter: drop-shadow(0 -2px 5px rgba(0, 0, 0, 0.1));
+}
+
+/* Left/Right Folds */
+.pocket::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -150px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 100px 0 100px 150px;
+    border-color: transparent transparent transparent var(--env-dark);
+    z-index: 2;
+}
+
+.pocket::before {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 100px 150px 100px 0;
+    border-color: transparent var(--env-dark) transparent transparent;
+    z-index: 2;
+}
+
+/* The Flap (Top) */
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 100px 150px 0 150px;
+    border-color: var(--flap-color) transparent transparent transparent;
+    z-index: 4;
+    transform-origin: top;
+    transition: transform 0.6s ease-in-out, z-index 0.2s 0.6s;
+}
+
+/* Wax Seal */
+.wax-seal {
+    position: absolute;
+    top: 90px;
+    /* Center of the flap tip */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Center it */
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #e6cd7e, #b88a00);
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.5s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wax-seal::after {
+    content: 'NY';
+    /* Initials */
+    font-family: var(--font-heading);
+    font-weight: bold;
+    color: #7a5c00;
+    font-size: 1.2rem;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.wax-seal:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.envelope-wrapper.open .wax-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+    pointer-events: none;
+}
+
+/* Envelope Back */
+.envelope::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--env-dark);
+    z-index: 1;
+}
+
+/* The Letter */
+.letter {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 280px;
+    height: 180px;
+    background-color: var(--paper);
+    z-index: 2;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.8s ease-in-out 0.5s, z-index 0.1s 1s, width 1s ease 1.5s, height 1s ease 1.5s, top 1s ease 1.5s, left 1s ease 1.5s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Open State */
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+    /* Move behind letter */
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-80px);
+    /* Slide out */
+    z-index: 50;
+    /* Bring to front */
+}
+
+.envelope-wrapper.open .instruction {
+    opacity: 0;
+}
+
+/* Reading Mode (Full Screen) */
+.envelope-wrapper.full-screen {
+    cursor: default;
+}
+
+.envelope-wrapper.full-screen:hover {
+    transform: none;
+}
+
+.envelope-wrapper.full-screen .letter {
+    position: fixed;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+    /* Reset scale, control via width */
+    width: 90vw !important;
+    /* Mobile friendly width */
+    max-width: 500px;
+    height: auto !important;
+    max-height: 80vh;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    transition: all 1s ease;
+    overflow-y: auto;
+    /* Scroll if text is long */
+}
+
+@media (min-width: 768px) {
+    .envelope-wrapper.full-screen .letter {
+        width: 600px !important;
+        transform: translate(-50%, -50%) scale(1.1) !important;
+        /* Slight zoom on desktop */
+    }
+}
+
+/* Letter Typography */
+.letter-content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease 2s, transform 0.5s ease 2s;
+    /* Delayed until zoomed */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope-wrapper.full-screen .letter-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter h1 {
+    font-family: var(--font-heading);
+    color: var(--env-dark);
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.letter h2 {
+    font-family: var(--font-heading);
+    color: var(--gold);
+    font-size: 2.5rem;
+    line-height: 0.8;
+}
+
+.divider {
+    height: 1px;
+    width: 50px;
+    background: var(--gold);
+    margin: 15px 0;
+}
+
+.greeting {
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.body-text {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.closing {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--env-dark);
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pulse-gold {
+
+    0%,
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+        text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+/* Apply Animations */
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: float 6s ease-in-out infinite;
+    /* Continuous floating */
+}
+
+/* Update Instruction Animation */
+.instruction {
+    position: absolute;
+    top: 15%;
+    text-align: center;
+    color: var(--gold);
+    z-index: 10;
+    width: 100%;
+    pointer-events: none;
+    transition: opacity 0.5s;
+    animation: pulse-gold 2s ease-in-out infinite;
+    /* Pulsing text */
+}
+
+/* Mobile Tweaks */
+@media (max-width: 768px) {
+    .instruction {
+        top: 10%;
+    }
+}
+
+/* Intro Sequence */
+#intro-sequence {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+    /* Match body bg */
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    transition: opacity 1s ease;
+}
+
+.year {
+    position: absolute;
+    font-size: 8rem;
+    font-family: var(--font-heading);
+    color: var(--gold);
+    font-weight: bold;
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+    opacity: 0;
+}
+
+.old-year {
+    opacity: 1;
+    /* Start visible */
+}
+
+/* Specific Animations via JS classes */
+.year.bye {
+    animation: byeYear 1.5s ease-in forwards;
+}
+
+.year.hello {
+    animation: helloYear 2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes byeYear {
+    0% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    100% {
+        transform: scale(0.5) rotate(-15deg) translateX(-200px);
+        opacity: 0;
+        filter: blur(10px);
+    }
+}
+
+@keyframes helloYear {
+    0% {
+        transform: scale(0.1);
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        text-shadow: 0 0 50px rgba(212, 175, 55, 1);
+    }
+}
+
+@media (max-width: 768px) {
+    .year {
+        font-size: 4rem;
+    }
+}
